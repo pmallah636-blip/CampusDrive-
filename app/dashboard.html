@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudVault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("cloudvault_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="topnav">
+  <button class="nav-toggle" id="navToggle" aria-label="Show navigation" aria-expanded="false"><span data-icon="menu" data-icon-size="17"></span></button>
+  <div class="brand"><div class="brand-mark">CV</div><div class="brand-name">CloudVault</div></div>
+  <div class="links">
+    <a href="dashboard.html" class="active">Files</a>
+    <a href="reports.html">Reports &amp; Groups</a>
+    <a href="admin.html">Admin</a>
+  </div>
+  <div class="who">
+    <button class="theme-toggle" data-theme-toggle type="button"></button>
+    <div class="avatar">CV</div>
+    <a href="login.html">Sign out</a>
+  </div>
+</div>
+
+<div class="bulk-toolbar" id="bulkToolbar">
+  <span class="count"><span id="bulkCount">0</span> selected</span>
+  <button class="btn btn-sm" id="bulkDownload"><span data-icon="download" data-icon-size="13"></span>Download</button>
+  <button class="btn btn-sm" id="bulkMove"><span data-icon="arrowRight" data-icon-size="13"></span>Move to…</button>
+  <button class="btn btn-sm" id="bulkTag"><span data-icon="tag" data-icon-size="13"></span>Add tag…</button>
+  <div class="spacer"></div>
+  <button class="btn btn-sm btn-danger" id="bulkDelete">Delete</button>
+  <button class="btn btn-sm" id="bulkClear">Clear</button>
+</div>
+
+<div class="app" id="app">
+
+  <div class="sidebar">
+    <div class="sidebar-pages">
+      <div class="nav-label">Pages</div>
+      <a class="nav-item active" href="dashboard.html"><span><span data-icon="folder" data-icon-size="15"></span>Files</span></a>
+      <a class="nav-item" href="reports.html"><span><span data-icon="database" data-icon-size="15"></span>Reports &amp; Groups</span></a>
+      <a class="nav-item" href="admin.html"><span><span data-icon="shield" data-icon-size="15"></span>Admin</span></a>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="upload-btn" id="openUpload"><span data-icon="upload" data-icon-size="15"></span>Upload files</button>
+      <button class="newfolder-btn" id="openNewFolder" title="New folder" aria-label="New folder"><span data-icon="folderPlus" data-icon-size="15"></span></button>
+    </div>
+
+    <div class="nav-label">Library</div>
+    <div class="nav-item" data-view="mine"><span><span data-icon="folder" data-icon-size="15"></span>My Files</span><span class="count" id="cnt-mine">0</span></div>
+    <div class="nav-item" data-view="shared-with-me"><span><span data-icon="users" data-icon-size="15"></span>Shared with me</span><span class="count" id="cnt-shared-with-me">0</span></div>
+    <div class="nav-item" data-view="shared-by-me"><span><span data-icon="link" data-icon-size="15"></span>Shared by me</span><span class="count" id="cnt-shared-by-me">0</span></div>
+    <div class="nav-item" data-view="tagged"><span><span data-icon="tag" data-icon-size="15"></span>Tagged</span><span class="count" id="cnt-tagged">0</span></div>
+    <div class="nav-item" data-view="trash"><span><span data-icon="trash" data-icon-size="15"></span>Deleted</span><span class="count" id="cnt-trash">0</span></div>
+
+    <div class="nav-label">Groups</div>
+    <div id="groupNavList"></div>
+
+    <div class="storage-block">
+      <div class="storage-text" id="storageText"><b>0 GB</b> of 0 GB used</div>
+      <div class="storage-track"><div class="storage-fill" id="storageFill" style="width:0%;"></div></div>
+      <div class="storage-text" id="dedupText">Duplicate storage saved 0 MB</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <header class="workspace-head">
+      <div><div class="workspace-eyebrow">Your workspace</div><h1>File library</h1><p>Keep your work organised. Share access and keep every version.</p></div>
+      <span class="workspace-status"><span data-icon="database" data-icon-size="14"></span> Version history enabled</span>
+    </header>
+    <div class="topbar">
+      <div class="crumb" id="crumb"></div>
+      <div class="search-box">
+        <span data-icon="search" data-icon-size="14"></span>
+        <input id="searchInput" placeholder="Search by name, tag, or owner…" aria-label="Search files">
+      </div>
+      <button class="icon-btn" id="sortBtn" title="Change sort" aria-label="Change sort"><span data-icon="sort" data-icon-size="15"></span></button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="chk" id="selectAllChk" role="checkbox" aria-label="Select all" tabindex="0"></span></th>
+            <th style="width:34%" data-sort="name">Name</th>
+            <th data-sort="owner">Owner</th>
+            <th data-sort="modified">Modified</th>
+            <th data-sort="size">Size</th>
+            <th>Shared</th>
+            <th>Tags</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="fileRows"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="glyph"><span data-icon="inbox" data-icon-size="20"></span></div>
+        <div class="title">Nothing here yet</div>
+        <div class="sub" id="emptyStateSub">Upload a file or adjust your filters.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail" id="detailPanel"></div>
+
+</div>
+
+<!-- ---------- Upload modal ---------- -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal">
+    <span class="modal-close" data-close="uploadModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>Upload files</h3>
+    <label class="dropzone" id="dropzone">
+      <input type="file" id="fileInput" multiple>
+      Drag files here, or click to browse
+      <div class="field-hint">Files with identical content share storage automatically.</div>
+    </label>
+    <div id="uploadList"></div>
+    <div class="modal-actions">
+      <button class="btn" data-close="uploadModal">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- New folder modal ---------- -->
+<div class="modal-overlay" id="folderModal">
+  <div class="modal">
+    <span class="modal-close" data-close="folderModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>New folder</h3>
+    <div class="field">
+      <label for="folderNameInput">Folder name</label>
+      <input id="folderNameInput" type="text" placeholder="Lecture Notes">
+    </div>
+    <div class="field-error" id="folderError" style="display:none;"></div>
+    <div class="modal-actions">
+      <button class="btn" data-close="folderModal">Cancel</button>
+      <button class="btn btn-primary" id="createFolderBtn">Create folder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Move-to modal ---------- -->
+<div class="modal-overlay" id="moveModal">
+  <div class="modal">
+    <span class="modal-close" data-close="moveModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>Move to folder</h3>
+    <div class="field">
+      <label for="moveFolderSelect">Destination</label>
+      <select id="moveFolderSelect"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" data-close="moveModal">Cancel</button>
+      <button class="btn btn-primary" id="confirmMoveBtn">Move</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Rename modal ---------- -->
+<div class="modal-overlay" id="renameModal">
+  <div class="modal">
+    <span class="modal-close" data-close="renameModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>Rename</h3>
+    <div class="field">
+      <label for="renameInput">New name</label>
+      <input id="renameInput" type="text">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" data-close="renameModal">Cancel</button>
+      <button class="btn btn-primary" id="confirmRenameBtn">Rename</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- Bulk tag modal ---------- -->
+<div class="modal-overlay" id="bulkTagModal">
+  <div class="modal">
+    <span class="modal-close" data-close="bulkTagModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>Add tag to selected files</h3>
+    <div class="field">
+      <label for="bulkTagInput">Tag name</label>
+      <input id="bulkTagInput" type="text" placeholder="e.g. midterm">
+    </div>
+    <div class="modal-actions">
+      <button class="btn" data-close="bulkTagModal">Cancel</button>
+      <button class="btn btn-primary" id="confirmBulkTagBtn">Add tag</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/db.js"></script>
+<script src="js/util.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

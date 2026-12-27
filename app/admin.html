@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudVault — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("cloudvault_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/reports.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand"><div class="brand-mark">CV</div><div class="brand-name">CloudVault</div></div>
+  <div class="links">
+    <a href="dashboard.html">Files</a>
+    <a href="reports.html">Reports & Groups</a>
+    <a href="admin.html" class="active">Admin</a>
+  </div>
+  <div class="menu-wrap">
+    <button class="icon-btn" id="topnavMenuBtn" aria-label="Pages" aria-haspopup="true" aria-expanded="false"><span data-icon="menu" data-icon-size="16"></span></button>
+    <div class="menu" id="topnavMenu">
+      <a class="menu-item" href="dashboard.html"><span data-icon="folder" data-icon-size="14"></span>Files</a>
+      <a class="menu-item" href="reports.html"><span data-icon="database" data-icon-size="14"></span>Reports &amp; Groups</a>
+      <a class="menu-item active" href="admin.html"><span data-icon="shield" data-icon-size="14"></span>Admin</a>
+    </div>
+  </div>
+  <div class="who">
+    <button class="theme-toggle" data-theme-toggle type="button"></button>
+    <div class="avatar">CV</div>
+    <a href="login.html">Sign out</a>
+  </div>
+</div>
+
+<div class="page" id="page" style="display:none;">
+  <div class="page-head">
+    <div>
+      <div class="page-title">Admin</div>
+      <div class="page-sub">System-wide user, role, and quota management</div>
+    </div>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><div class="panel-title">Users</div><div class="panel-sub">Manage roles and per-account storage quotas</div></div>
+    </div>
+    <div class="panel-scroll">
+      <table>
+        <thead><tr><th>User</th><th>Role</th><th>Storage</th><th>Quota</th><th>Files</th></tr></thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div><div class="panel-title">All groups</div><div class="panel-sub">Overview across the whole system</div></div>
+    </div>
+    <div class="panel-scroll">
+      <table>
+        <thead><tr><th>Group</th><th>Created by</th><th>Members</th><th>Files shared</th></tr></thead>
+        <tbody id="groupRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="denied" id="denied" style="display:none;">
+  <div class="glyph"><span data-icon="shield" data-icon-size="22"></span></div>
+  <div class="title">Admins only</div>
+  <div class="sub">You’re signed in as a non-admin account, so there’s nothing to manage here.</div>
+  <div style="margin-top:20px;"><a href="dashboard.html" class="btn">Back to Files</a></div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/db.js"></script>
+<script src="js/util.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudVault — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("cloudvault_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+
+<section class="login-intro">
+  <div class="intro-label">CloudVault / Academic workspace</div>
+  <h1>A home for<br>your team’s work.</h1>
+  <p>From the first draft to the final submission, keep files, versions and access in one place.</p>
+  <div class="intro-feature"><span data-icon="folder" data-icon-size="18"></span><div><strong>Make room for every project</strong><span>Folders and tags keep your library easy to find.</span></div></div>
+  <div class="intro-feature"><span data-icon="users" data-icon-size="18"></span><div><strong>Give the right people access</strong><span>Share with classmates, faculty or a project group.</span></div></div>
+  <div class="intro-feature"><span data-icon="database" data-icon-size="18"></span><div><strong>Keep the earlier drafts</strong><span>Upload a new version and restore one when you need it.</span></div></div>
+</section>
+<div class="card">
+  <button class="theme-toggle" data-theme-toggle type="button" style="position:absolute;top:var(--space-md);right:var(--space-md);"></button>
+  <div class="brand"><div class="brand-mark">CV</div><div class="brand-name">CloudVault</div></div>
+  <div class="tagline">Sign in to your workspace</div>
+
+  <div class="auth-tabs">
+    <div class="tab active" data-target="loginForm">Sign in</div>
+    <div class="tab" data-target="registerForm">Create account</div>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <form id="loginForm">
+    <div class="field">
+      <label>College email</label>
+      <input id="loginEmail" type="email" placeholder="you@college.edu" required>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input id="loginPassword" type="password" placeholder="demo" required>
+    </div>
+    <button class="submit-btn" type="submit">Sign in</button>
+  </form>
+
+  <form id="registerForm">
+    <div class="field">
+      <label>Full name</label>
+      <input id="regName" type="text" placeholder="Riya Sharma" required>
+    </div>
+    <div class="field">
+      <label>College email</label>
+      <input id="regEmail" type="email" placeholder="you@college.edu" required>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Role</label>
+        <select id="regRole">
+          <option>Student</option>
+          <option>Faculty</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="regPassword" type="password" placeholder="••••••••" required>
+      </div>
+    </div>
+    <button class="submit-btn" type="submit">Create account</button>
+  </form>
+
+  <div class="demo-accounts">
+    <div>Demo accounts · password “demo” · click to fill</div>
+    <div id="demoList"></div>
+  </div>
+
+  <div class="foot-note">CloudVault · Academic file management</div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/db.js"></script>
+<script src="js/util.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

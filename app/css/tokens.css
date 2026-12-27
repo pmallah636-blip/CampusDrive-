@@ -1,0 +1,160 @@
+/* Hallmark · genre: modern-minimal · theme: Cobalt · design-system: design.md · designed-as-app
+ * CloudVault design tokens. Every colour and font in the app references a token
+ * from this file — no inline hex, no ad-hoc font-family declarations.
+ */
+:root{
+  /* ---- surfaces (cool near-white, tinted toward the accent hue) ---- */
+  --color-paper:        oklch(97.5% 0.006 85);  /* app canvas */
+  --color-surface:      oklch(99.5% 0.003 85); /* cards, chrome, panels */
+  --color-surface-2:    oklch(95.7% 0.006 85);  /* hover, table head, inset */
+  --color-surface-3:    oklch(94.6% 0.005 258);  /* pressed, track */
+
+  /* ---- rules ---- */
+  --color-rule:         oklch(92.6% 0.005 258);
+  --color-rule-strong:  oklch(87.5% 0.007 258);
+
+  /* ---- ink ---- */
+  --color-ink:          oklch(24% 0.018 258);    /* primary text */
+  --color-ink-2:        oklch(46% 0.014 258);    /* secondary */
+  --color-ink-3:        oklch(55% 0.012 258);    /* tertiary / hints (4.6:1) */
+
+  /* ---- accent: one electric cobalt, kept under ~3% of any view ---- */
+  --color-accent:       oklch(39% 0.065 165);
+  --color-accent-hover: oklch(33% 0.065 165);
+  --color-accent-soft:  oklch(94% 0.018 165);
+  --color-accent-edge:  oklch(79% 0.035 165);
+  --color-accent-ink:   oklch(99% 0.002 258);
+  --color-focus:        oklch(46% 0.075 165);
+
+  /* ---- semantic (distinct from accent so status never reads as brand) ---- */
+  --color-ok:           oklch(48% 0.13 152);
+  --color-ok-soft:      oklch(95.5% 0.042 152);
+  --color-warn:         oklch(50% 0.11 72);
+  --color-warn-soft:    oklch(95.5% 0.055 80);
+  --color-warn-edge:    oklch(84% 0.09 80);
+  --color-danger:       oklch(50% 0.19 25);
+  --color-danger-soft:  oklch(96% 0.032 25);
+  --color-danger-edge:  oklch(86% 0.07 25);
+  --color-info:         oklch(52% 0.14 240);
+  --color-info-soft:    oklch(95.5% 0.04 240);
+
+  /* ---- file-type tints (quiet tags, low chroma) ---- */
+  --color-type-pdf:     oklch(46% 0.16 25);   --color-type-pdf-bg:  oklch(95.5% 0.03 25);
+  --color-type-doc:     oklch(46% 0.15 250);  --color-type-doc-bg:  oklch(95.5% 0.03 250);
+  --color-type-sheet:   oklch(44% 0.13 152);  --color-type-sheet-bg:oklch(95.5% 0.035 152);
+  --color-type-arch:    oklch(45% 0.11 72);   --color-type-arch-bg: oklch(95.5% 0.045 80);
+  --color-type-img:     oklch(47% 0.15 310);  --color-type-img-bg:  oklch(95.5% 0.03 310);
+
+  /* ---- type ---- */
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 1.25 major third, anchored at 16px; app UI runs 13–14px for density */
+  --text-2xs:  0.75rem;    /* 12px — uppercase micro-labels only */
+  --text-xs:   0.8125rem;  /* 13px — meta, captions */
+  --text-sm:   0.875rem;   /* 14px — table + UI body */
+  --text-base: 1rem;       /* 16px — prose, panel titles */
+  --text-md:   1.125rem;
+  --text-lg:   1.375rem;
+  --text-xl:   1.75rem;
+  --text-2xl:  2.25rem;
+
+  /* ---- 4pt space scale ---- */
+  --space-3xs: 0.25rem;  --space-2xs: 0.375rem; --space-xs: 0.5rem;
+  --space-sm:  0.75rem;  --space-md:  1rem;     --space-lg: 1.5rem;
+  --space-xl:  2rem;     --space-2xl: 3rem;     --space-3xl: 4rem;
+
+  /* ---- radii: tight, instrument-panel ---- */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-pill: 999px;
+
+  /* ---- elevation ---- */
+  --shadow-xs: 0 1px 2px oklch(24% 0.02 258 / 0.055);
+  --shadow-sm: 0 1px 3px oklch(24% 0.02 258 / 0.07), 0 1px 2px oklch(24% 0.02 258 / 0.04);
+  --shadow-md: 0 4px 14px oklch(24% 0.02 258 / 0.09);
+  --shadow-lg: 0 18px 44px oklch(24% 0.02 258 / 0.15);
+
+  /* ---- motion ---- */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+
+  /* ---- z-scale (named, never 9999) ---- */
+  --z-base: 1; --z-sticky: 10; --z-menu: 60; --z-backdrop: 80;
+  --z-drawer: 90; --z-modal: 150; --z-toast: 200;
+
+  /* ---- layout ---- */
+  --topnav-h: 64px;
+  --sidebar-w: 236px;
+  --detail-w: 380px;
+
+  /* ---- overlays / inverted chips ---- */
+  --color-scrim:      oklch(24% 0.02 258 / 0.32);
+  --color-toast-bg:   oklch(24% 0.018 258);
+  --color-toast-ink:  oklch(99.5% 0.003 85);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+ * Dark mode. Same anchor hue (258) — only lightness and chroma
+ * move. Elevation inverts: the canvas is darkest and each raised
+ * surface gets ~4% more lightness, so depth reads without shadow.
+ * The theme is resolved by the inline head script (localStorage,
+ * else prefers-color-scheme) before first paint.
+ * ============================================================ */
+:root[data-theme="dark"]{
+  --color-paper:        oklch(16% 0.012 258);
+  --color-surface:      oklch(19.5% 0.014 258);
+  --color-surface-2:    oklch(24% 0.016 258);
+  --color-surface-3:    oklch(28% 0.017 258);
+
+  --color-rule:         oklch(30% 0.015 258);
+  --color-rule-strong:  oklch(38% 0.018 258);
+
+  --color-ink:          oklch(95% 0.008 258);
+  --color-ink-2:        oklch(74% 0.012 258);
+  --color-ink-3:        oklch(62% 0.012 258);
+
+  /* accent: lighter + slightly desaturated so it doesn't vibrate on dark */
+  --color-accent:       oklch(76% 0.075 165);
+  --color-accent-hover: oklch(82% 0.07 165);
+  --color-accent-soft:  oklch(28% 0.025 165);
+  --color-accent-edge:  oklch(42% 0.04 165);
+  --color-accent-ink:   oklch(16% 0.02 258);
+  --color-focus:        oklch(78% 0.08 165);
+
+  --color-ok:           oklch(74% 0.14 152);
+  --color-ok-soft:      oklch(26% 0.05 152);
+  --color-warn:         oklch(78% 0.13 80);
+  --color-warn-soft:    oklch(28% 0.06 80);
+  --color-warn-edge:    oklch(42% 0.09 80);
+  --color-danger:       oklch(70% 0.16 25);
+  --color-danger-soft:  oklch(27% 0.06 25);
+  --color-danger-edge:  oklch(42% 0.10 25);
+  --color-info:         oklch(74% 0.13 240);
+  --color-info-soft:    oklch(27% 0.05 240);
+
+  --color-type-pdf:     oklch(75% 0.13 25);   --color-type-pdf-bg:  oklch(27% 0.05 25);
+  --color-type-doc:     oklch(75% 0.12 250);  --color-type-doc-bg:  oklch(27% 0.05 250);
+  --color-type-sheet:   oklch(75% 0.12 152);  --color-type-sheet-bg:oklch(26% 0.05 152);
+  --color-type-arch:    oklch(78% 0.11 80);   --color-type-arch-bg: oklch(28% 0.055 80);
+  --color-type-img:     oklch(75% 0.12 310);  --color-type-img-bg:  oklch(27% 0.05 310);
+
+  /* on dark, depth comes from lightness — keep shadows tight and neutral */
+  --shadow-xs: 0 1px 2px oklch(0% 0 0 / 0.30);
+  --shadow-sm: 0 1px 3px oklch(0% 0 0 / 0.38), 0 1px 2px oklch(0% 0 0 / 0.24);
+  --shadow-md: 0 4px 14px oklch(0% 0 0 / 0.45);
+  --shadow-lg: 0 18px 44px oklch(0% 0 0 / 0.55);
+
+  --color-scrim:      oklch(0% 0 0 / 0.55);
+  --color-toast-bg:   oklch(28% 0.017 258);
+  --color-toast-ink:  oklch(95% 0.008 258);
+
+  color-scheme: dark;
+}

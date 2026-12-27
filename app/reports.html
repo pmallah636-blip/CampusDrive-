@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudVault — Reports &amp; Groups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem("cloudvault_theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/reports.css">
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand"><div class="brand-mark">CV</div><div class="brand-name">CloudVault</div></div>
+  <div class="links">
+    <a href="dashboard.html">Files</a>
+    <a href="reports.html" class="active">Reports & Groups</a>
+    <a href="admin.html">Admin</a>
+  </div>
+  <div class="menu-wrap">
+    <button class="icon-btn" id="topnavMenuBtn" aria-label="Pages" aria-haspopup="true" aria-expanded="false"><span data-icon="menu" data-icon-size="16"></span></button>
+    <div class="menu" id="topnavMenu">
+      <a class="menu-item" href="dashboard.html"><span data-icon="folder" data-icon-size="14"></span>Files</a>
+      <a class="menu-item active" href="reports.html"><span data-icon="database" data-icon-size="14"></span>Reports &amp; Groups</a>
+      <a class="menu-item" href="admin.html"><span data-icon="shield" data-icon-size="14"></span>Admin</a>
+    </div>
+  </div>
+  <div class="who">
+    <button class="theme-toggle" data-theme-toggle type="button"></button>
+    <div class="avatar">CV</div>
+    <a href="login.html">Sign out</a>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-head">
+    <div>
+      <div class="page-title">Reports & Groups</div>
+      <div class="page-sub">Storage, project groups and file activity</div>
+    </div>
+    <button class="btn btn-primary" id="newGroupBtn">+ New group</button>
+  </div>
+
+  <div class="kpi-row" id="kpiRow"></div>
+
+  <div class="grid2">
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Storage by user</div><div class="panel-sub">Storage includes retained versions and deleted files</div></div>
+        </div>
+        <div class="panel-scroll">
+          <table>
+            <thead><tr><th>User</th><th>Role</th><th>Used</th><th>Files</th><th>Duplicates</th></tr></thead>
+            <tbody id="storageRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><div class="panel-title">Groups</div><div class="panel-sub">Membership across active project teams and batches</div></div>
+        </div>
+        <div id="groupCards"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">System activity</div><div class="panel-sub">Latest logged actions</div></div></div>
+        <div id="activityFeed"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">Duplicate detection</div><div class="panel-sub">Matched by checksum, not filename</div></div></div>
+        <div id="dupFeed"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New group modal -->
+<div class="modal-overlay" id="newGroupModal">
+  <div class="modal">
+    <span class="modal-close" data-close="newGroupModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3>Create group</h3>
+    <div class="field"><label for="newGroupName">Group name</label><input id="newGroupName" type="text" placeholder="Sem 8 Batch"></div>
+    <div class="field"><label for="newGroupDesc">Description (optional)</label><input id="newGroupDesc" type="text" placeholder="What’s this group for?"></div>
+    <div class="modal-actions">
+      <button class="btn" data-close="newGroupModal">Cancel</button>
+      <button class="btn btn-primary" id="createGroupBtn">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage members modal -->
+<div class="modal-overlay" id="membersModal">
+  <div class="modal">
+    <span class="modal-close" data-close="membersModal" role="button" tabindex="0" aria-label="Close"><span data-icon="x" data-icon-size="14"></span></span>
+    <h3 id="membersModalTitle">Members</h3>
+    <div id="memberRows"></div>
+    <div class="add-member-row">
+      <select id="addMemberSelect"></select>
+      <button class="btn btn-sm btn-primary" id="addMemberBtn">Add</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/db.js"></script>
+<script src="js/util.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>
